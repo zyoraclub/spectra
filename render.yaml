@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: spectra-technologies
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: ALLOWED_ORIGINS
+        value: https://spectratechnologies.solutions
+      # Set ZEPTOMAIL_TOKEN in the Render dashboard (Environment tab) — do NOT commit the real token.
+      - key: ZEPTOMAIL_TOKEN
+        sync: false

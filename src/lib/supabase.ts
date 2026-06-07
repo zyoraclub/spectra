@@ -1,0 +1,16 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  console.warn(
+    'Missing Supabase environment variables (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY). ' +
+      'The contact form will not work until these are set in a .env file.'
+  );
+}
+
+export const supabase = createClient(
+  supabaseUrl ?? 'http://localhost',
+  supabaseAnonKey ?? 'public-anon-key'
+);
